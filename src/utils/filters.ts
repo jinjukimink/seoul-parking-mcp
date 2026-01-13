@@ -1,5 +1,5 @@
 // src/utils/filters.ts
-import type { ParkingLot } from '../types';
+import type { ParkingLot } from '../types/index.js';
 
 /**
  * 주차장 목록 필터링
@@ -49,14 +49,11 @@ export function filterParkingLots(
  */
 export function sortParkingLots(
   lots: ParkingLot[],
-  sortBy: 'distance' | 'price' | 'capacity' | 'availability'
+  sortBy: 'price' | 'capacity' | 'availability'
 ): ParkingLot[] {
   const sorted = [...lots];
-  
+
   switch (sortBy) {
-    case 'distance':
-      sorted.sort((a, b) => (a.distance || Infinity) - (b.distance || Infinity));
-      break;
     case 'price':
       sorted.sort((a, b) => a.baseRate - b.baseRate);
       break;
@@ -67,7 +64,7 @@ export function sortParkingLots(
       sorted.sort((a, b) => b.availableSpaces - a.availableSpaces);
       break;
   }
-  
+
   return sorted;
 }
 

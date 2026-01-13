@@ -1,15 +1,13 @@
 name = "seoul-parking-mcp"
-main = "src/index.ts"
-compatibility_date = "2024-01-01"
+main = "src/worker.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
 
-# 서울시 Open API 키 (공개 가능)
-[vars]
-SEOUL_API_KEY = "73464e7866776c733832675a505a44"  # 여기에 서울시 Open API 키를 입력하세요
+# 서울시 Open API 키는 secret으로 관리
+# 설정 방법:
+# wrangler secret put SEOUL_PARKING_INFO_KEY
+# wrangler secret put SEOUL_PARKING_AVAIL_KEY
 
-# 카카오 API 키는 secret으로 관리
+# 카카오 API 키는 secret으로 관리 (선택사항)
 # 설정 방법: wrangler secret put KAKAO_API_KEY
-
-[build]
-command = "npm run build"
-
 

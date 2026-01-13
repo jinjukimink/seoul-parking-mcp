@@ -15,12 +15,14 @@ export interface ParkingLot {
   lng: number;
   totalSpaces: number;
   availableSpaces: number;
-  baseRate: number;
-  baseTime: number;
-  dayMaxRate: number;
+  baseRate: number;      // 기본 요금
+  baseTime: number;      // 기본 시간 (분)
+  addRate?: number;      // 추가 요금
+  addTime?: number;      // 추가 단위 시간 (분)
+  dayMaxRate: number;    // 일 최대 요금
   operatingHours: string;
   phone?: string;
-  type: '노외' | '노상';
+  type: string;          // 노외, 노상, 부설 등
   distance?: number;
 }
 

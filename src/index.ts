@@ -64,35 +64,17 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       {
         name: "search_parking_lots",
         description:
-          "서울시 공영주차장을 검색합니다. 랜드마크(지하철역, 번화가 등), 행정구역(구/동), 또는 좌표로 검색 가능합니다.",
+          "서울시 공영주차장을 검색합니다. 구/동 단위로 검색 가능합니다. (예: 강남구, 마포구 서교동)",
         inputSchema: {
           type: "object",
           properties: {
-            landmark: {
-              type: "string",
-              description:
-                "랜드마크 이름 (예: 강남역, 홍대, 코엑스, 여의도공원 등)",
-            },
             district: {
               type: "string",
-              description: "구 이름 (예: 강남구, 마포구)",
+              description: "구 이름 (예: 강남구, 마포구, 송파구)",
             },
             dong: {
               type: "string",
-              description: "동 이름 (예: 역삼동, 서교동)",
-            },
-            lat: {
-              type: "number",
-              description: "위도 (직접 좌표 입력 시)",
-            },
-            lng: {
-              type: "number",
-              description: "경도 (직접 좌표 입력 시)",
-            },
-            radius: {
-              type: "number",
-              description: "검색 반경 (km, 기본 1km)",
-              default: 1,
+              description: "동 이름 - 선택사항 (예: 역삼동, 서교동, 잠실동)",
             },
             available_only: {
               type: "boolean",
@@ -101,10 +83,10 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
             },
             sort_by: {
               type: "string",
-              enum: ["distance", "price", "capacity", "availability"],
+              enum: ["price", "capacity", "availability"],
               description:
-                "정렬 기준: distance(거리순), price(가격순), capacity(규모순), availability(여유공간순)",
-              default: "distance",
+                "정렬 기준: price(가격순), capacity(규모순), availability(여유공간순)",
+              default: "capacity",
             },
             limit: {
               type: "number",
@@ -112,31 +94,23 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
               default: 10,
             },
           },
+          required: ["district"],
         },
       },
       {
         name: "recommend_parking",
         description:
-          "주차장을 세 가지 기준(가격, 규모, 거리)으로 각각 추천합니다.",
+          "주차장을 세 가지 기준(가격, 규모, 여유공간)으로 각각 추천합니다.",
         inputSchema: {
           type: "object",
           properties: {
-            landmark: {
+            district: {
               type: "string",
-              description: "랜드마크 이름 (예: 강남역, 홍대)",
+              description: "구 이름 (예: 강남구, 마포구)",
             },
-            lat: {
-              type: "number",
-              description: "위도",
-            },
-            lng: {
-              type: "number",
-              description: "경도",
-            },
-            radius: {
-              type: "number",
-              description: "검색 반경 (km, 기본 1km)",
-              default: 1,
+            dong: {
+              type: "string",
+              description: "동 이름 - 선택사항 (예: 역삼동, 서교동)",
             },
             count: {
               type: "number",
@@ -144,6 +118,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
               default: 3,
             },
           },
+          required: ["district"],
         },
       },
       {

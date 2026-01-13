@@ -1,7 +1,7 @@
 // src/tools/get-parking-detail.ts
 import { z } from 'zod';
-import { SeoulParkingAPI } from '../services/parking-api';
-import type { Env } from '../types';
+import { SeoulParkingAPI } from '../services/parking-api.js';
+import type { Env } from '../types/index.js';
 
 export const getParkingDetailSchema = z.object({
   parking_code: z.string().describe('주차장 코드 (검색 결과에서 확인)')
