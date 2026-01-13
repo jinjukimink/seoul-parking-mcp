@@ -5,3 +5,5 @@ dist/
 .dev.vars
 *.log
 .DS_Store
+test-*.ts
+test-all.ts

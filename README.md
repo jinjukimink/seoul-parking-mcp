@@ -20,7 +20,21 @@ npm install
 
 ### 1. 서울시 Open API 키 발급
 - https://data.seoul.go.kr 에서 회원가입 후 API 키 발급
-- `wrangler.toml`의 `SEOUL_API_KEY`에 입력
+- 공영주차장 안내정보 API (GetParkingInfo)
+- 시영주차장 실시간 주차대수 정보 API (GetParkingAvail)
+
+로컬 개발:
+```bash
+cp .env.example .env
+# .env에 아래 두 키를 입력
+# SEOUL_PARKING_INFO_KEY, SEOUL_PARKING_AVAIL_KEY
+```
+
+Cloudflare Workers 배포:
+```bash
+wrangler secret put SEOUL_PARKING_INFO_KEY
+wrangler secret put SEOUL_PARKING_AVAIL_KEY
+```
 
 ### 2. 카카오 API 키 발급 (선택)
 - https://developers.kakao.com 에서 앱 생성
@@ -49,13 +63,10 @@ npm run deploy
 주차장 검색
 
 **파라미터:**
-- `landmark` (선택): 랜드마크 이름 (예: "강남역", "홍대")
-- `district` (선택): 구 이름 (예: "강남구")
+- `district` (필수): 구 이름 (예: "강남구")
 - `dong` (선택): 동 이름 (예: "역삼동")
-- `lat`, `lng` (선택): 직접 좌표 입력
-- `radius` (기본 1): 검색 반경 (km)
 - `available_only` (기본 false): 주차 가능한 곳만
-- `sort_by` (기본 distance): 정렬 기준
+- `sort_by` (기본 capacity): 정렬 기준 (`price` | `capacity` | `availability`)
 - `limit` (기본 10): 최대 결과 수
 
 ### get_parking_detail
@@ -65,24 +76,24 @@ npm run deploy
 - `parking_code`: 주차장 코드
 
 ### recommend_parking
-추천 주차장 (Top 3)
+추천 주차장 (기준별 Top N)
 
 **파라미터:**
-- `lat`, `lng`: 기준 좌표
-- `criteria`: "price" | "capacity" | "distance"
-- `count` (기본 3): 추천 개수
+- `district`: 구 이름 (예: "강남구")
+- `dong` (선택): 동 이름 (예: "역삼동")
+- `count` (기본 3): 각 기준별 추천 개수
 
 ## 사용 예시
 
 ```
-User: "홍대에서 가까운 주차장 3개 추천"
-→ landmark="홍대", sort_by="distance", limit=3
-
 User: "강남구 역삼동에서 지금 주차 가능한 곳"
 → district="강남구", dong="역삼동", available_only=true
 
-User: "코엑스 근처 주차장 가격 싼 순으로"
-→ landmark="코엑스", sort_by="price"
+User: "강남구 주차장 가격 싼 순으로 5개 보여줘"
+→ district="강남구", sort_by="price", limit=5
+
+User: "마포구 추천 주차장"
+→ district="마포구", count=3
 ```
 
 ## 지원하는 주요 랜드마크
